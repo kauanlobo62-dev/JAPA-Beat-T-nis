@@ -1,36 +1,36 @@
 import {useState} from 'react';
-import {ContactLocationSection} from './components/ContactLocationSection';
+import {CatalogSection} from './components/CatalogSection';
+import {ContactScheduleSection} from './components/ContactScheduleSection';
 import {Footer} from './components/Footer';
-import {GallerySection} from './components/GallerySection';
 import {Hero} from './components/Hero';
-import {ModalitiesSection} from './components/ModalitiesSection';
 import {Navbar} from './components/Navbar';
-import {StructureSection} from './components/StructureSection';
+import {ShowroomSection} from './components/ShowroomSection';
 
 export default function App() {
-  const [selectedInterest, setSelectedInterest] = useState('Locação de Quadra');
+  const [selectedProduct, setSelectedProduct] = useState(
+    'Conjunto Sala de Jantar Madeira & Couro Caramelo'
+  );
 
-  const scrollToLocation = () => {
-    const el = document.getElementById('localizacao');
+  const scrollToSection = (id: string) => {
+    const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({behavior: 'smooth'});
     }
   };
 
-  const handleSelectInterest = (interest: string) => {
-    setSelectedInterest(interest);
-    scrollToLocation();
+  const handleRequestQuote = (itemTitle: string) => {
+    setSelectedProduct(itemTitle);
+    scrollToSection('horarios');
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
-      <Navbar onBookClick={scrollToLocation} />
+    <div className="min-h-screen flex flex-col bg-white text-zinc-950">
+      <Navbar onQuoteClick={() => scrollToSection('horarios')} />
       <main className="flex-1">
-        <Hero onNavigateContact={scrollToLocation} />
-        <ModalitiesSection onSelectInterest={handleSelectInterest} />
-        <StructureSection />
-        <GallerySection />
-        <ContactLocationSection selectedInterest={selectedInterest} />
+        <Hero onExploreCatalog={() => scrollToSection('catalogo')} />
+        <CatalogSection onRequestQuote={handleRequestQuote} />
+        <ShowroomSection />
+        <ContactScheduleSection selectedProduct={selectedProduct} />
       </main>
       <Footer />
     </div>

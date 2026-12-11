@@ -1,42 +1,57 @@
-import {ARENA_INFO} from '../data/arenaData';
+import {STORE_ASSETS, STORE_INFO} from '../data/storeData';
 
 export function Footer() {
   return (
-    <footer className="bg-[#071226] text-slate-300 border-t border-white/10 py-12">
+    <footer className="bg-zinc-950 text-zinc-300 border-t border-white/10 py-12">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
         <div>
-          <p className="font-display text-2xl font-extrabold text-white">{ARENA_INFO.name}</p>
-          <p className="mt-1.5 text-sm text-slate-400">{ARENA_INFO.address}</p>
-          <p className="mt-1 text-sm text-slate-400 tabular-nums">Telefone: {ARENA_INFO.phoneDisplay}</p>
+          <img
+            src={STORE_ASSETS.logoWhite}
+            alt="Móveis Santa Catarina"
+            referrerPolicy="no-referrer"
+            className="w-36 h-auto object-contain mb-3"
+          />
+          <p className="text-sm text-zinc-400">{STORE_INFO.address}</p>
+          <p className="mt-1 text-sm text-zinc-400 tabular-nums">
+            Seg a Sex 08:00–18:00 · Sáb 08:00–13:00 · Dom Fechado · {STORE_INFO.phoneDisplay}
+          </p>
         </div>
 
         <nav aria-label="Links do rodapé" className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
-          <a href="#modalidades" className="hover:text-yellow-300 transition-colors">
-            Modalidades
+          <a href="#catalogo" className="hover:text-blue-400 transition-colors">
+            Catálogo
           </a>
-          <a href="#estrutura" className="hover:text-yellow-300 transition-colors">
-            Estrutura
+          <a href="#showroom" className="hover:text-blue-400 transition-colors">
+            Showroom
           </a>
-          <a href="#galeria" className="hover:text-yellow-300 transition-colors">
-            Galeria
+          <a href="#horarios" className="hover:text-blue-400 transition-colors">
+            Horários
           </a>
-          <a href="#localizacao" className="hover:text-yellow-300 transition-colors">
+          <a href="#localizacao" className="hover:text-blue-400 transition-colors">
             Localização
           </a>
           <a
-            href={ARENA_INFO.whatsappUrl}
+            href={STORE_INFO.instagramUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-semibold text-orange-400 hover:text-orange-300 transition-colors"
+            className="hover:text-blue-400 transition-colors"
+          >
+            {STORE_INFO.instagramHandle}
+          </a>
+          <a
+            href={STORE_INFO.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-blue-400 hover:text-blue-300 transition-colors"
           >
             WhatsApp
           </a>
         </nav>
       </div>
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 mt-8 pt-6 border-t border-white/10 text-xs text-slate-500 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
-        <span>© {new Date().getFullYear()} {ARENA_INFO.name}. Todos os direitos reservados.</span>
-        <span>São José do Rio Preto · SP</span>
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 mt-8 pt-6 border-t border-white/10 text-xs text-zinc-500 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+        <span>© {new Date().getFullYear()} {STORE_INFO.name}. Todos os direitos reservados.</span>
+        <span>Novo Horizonte · São Paulo</span>
       </div>
     </footer>
   );
