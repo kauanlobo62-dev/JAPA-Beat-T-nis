@@ -1,0 +1,6 @@
+{
+  "name": "JAPA Beach Tennis",
+  "description": "Arena de Beach Tennis em São José do Rio Preto - SP. Quadras de areia, aulas e agendamentos na Av. Dr. Fernando Costa, 1651.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
